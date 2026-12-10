@@ -1,0 +1,13 @@
+# IT237 Cloud and DevOps Fundamentals: Floci Part 3 commands (copy and paste one line at a time)
+# Run them in the project-store folder, after  . ..\floci-session.ps1  (or . .\floci-session.ps1 from the floci folder)
+
+aws s3 mb s3://store-site
+aws s3 cp site s3://store-site --recursive
+aws s3 ls s3://store-site
+aws s3 website s3://store-site --index-document index.html --error-document error.html
+aws s3api put-public-access-block --bucket store-site --public-access-block-configuration file://public-access.json
+aws s3api put-bucket-policy --bucket store-site --policy file://bucket-policy.json
+
+# Open: http://store-site.s3-website-us-east-1.localhost:4566/
+# Update after editing:  aws s3 cp site s3://store-site --recursive
+# Start over:            aws s3 rb s3://store-site --force

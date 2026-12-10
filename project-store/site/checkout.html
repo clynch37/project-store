@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Checkout - My Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .demo { background: #fff4d6; border: 1px solid #e0b84c; padding: 10px 14px; max-width: 520px; }
+    table { border-collapse: collapse; margin: 10px 0 20px; min-width: 360px; }
+    td, th { padding: 6px 12px; border-bottom: 1px solid #ddd; text-align: left; }
+    .n { text-align: right; }
+    tr.total td { font-weight: bold; border-bottom: 2px solid #2f5d3a; }
+    label { display: block; margin: 10px 0 4px; }
+    input { padding: 6px; width: 260px; background: #f3f3f3; border: 1px solid #bbb; }
+    button, a.button { display: inline-block; margin-top: 16px; padding: 10px 18px; background: #2f5d3a; color: #fff;
+                       border: 0; border-radius: 4px; font-size: 16px; text-decoration: none; cursor: pointer; }
+    #done { display: none; margin-top: 16px; padding: 10px 14px; background: #e3f4e6; border: 1px solid #2f5d3a; max-width: 520px; }
+  </style>
+</head>
+<body>
+  <h1>Checkout</h1>
+  <p class="demo"><strong>Demo store.</strong> No real payment is taken, and nothing on this page is sent anywhere.</p>
+
+  <h2>Your cart</h2>
+  <table>
+    <tr><th>Item</th><th>Qty</th><th class="n">Price</th></tr>
+    <tr><td>Tent</td><td>1</td><td class="n">$129.00</td></tr>
+    <tr><td>Lantern</td><td>2</td><td class="n">$68.00</td></tr>
+    <tr><td>Shipping</td><td></td><td class="n">Free</td></tr>
+    <tr class="total"><td>Total</td><td></td><td class="n">$197.00</td></tr>
+  </table>
+
+  <h2>Payment</h2>
+  <form id="pay">
+    <label>Name on card</label><input value="Test Student" readonly>
+    <label>Card number (test card)</label><input value="4242 4242 4242 4242" readonly>
+    <label>Expires</label><input value="12/30" readonly>
+    <br><button type="submit">Place order</button>
+  </form>
+  <p id="done"><strong>Order #1001 placed (demo).</strong> No payment was taken.</p>
+
+  <p><a href="index.html">Back to the store</a></p>
+
+  <script>
+    document.getElementById("pay").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("done").style.display = "block";
+    });
+  </script>
+</body>
+</html>

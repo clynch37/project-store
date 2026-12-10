@@ -1,0 +1,16 @@
+# IT237 Cloud and DevOps Fundamentals: L2 commands (copy and paste one line at a time)
+# Run them in the project-store folder, after  . ..\floci-session.ps1
+
+# Part 1: upload the new pages
+aws s3 cp site s3://store-site --recursive
+
+# Part 2, step 1: tag the bucket
+aws s3api put-bucket-tagging --bucket store-site --tagging file://tags.json
+aws s3api get-bucket-tagging --bucket store-site
+
+# Part 2, step 2: set a monthly budget with an alert
+aws budgets create-budget --account-id 000000000000 --budget file://budget.json --notifications-with-subscribers file://budget-alert.json
+aws budgets describe-budgets --account-id 000000000000
+
+# Part 2, step 3: see the cost of each project
+aws ce get-cost-and-usage --time-period "Start=2026-12-01,End=2027-01-01" --granularity MONTHLY --metrics UnblendedCost --group-by "Type=TAG,Key=Project" --output table --query "ResultsByTime[0].Groups[].[Keys[0],Metrics.UnblendedCost.Amount]"

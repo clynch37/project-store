@@ -1,0 +1,17 @@
+# .gitignore: files Git should never add to this repo
+
+# Keys, passwords and other secrets
+.env
+*.pem
+*.key
+credentials
+.aws/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Junk files that Windows and macOS make
+Thumbs.db
+desktop.ini
+.DS_Store
