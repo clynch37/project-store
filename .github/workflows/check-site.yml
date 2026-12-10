@@ -1,0 +1,25 @@
+# check-site.yml: checks the store website every time you push.
+# GitHub only runs workflow files that are in the .github/workflows folder.
+name: Check site                  # the workflow's name in the Actions tab
+on: [push, workflow_dispatch]     # events that start it: every push, or "Run workflow" by hand
+jobs:                             # the work to do
+  check:                          # one job, named "check"
+    runs-on: ubuntu-latest        # the runner: a new Ubuntu Linux virtual machine from GitHub
+    steps:                        # run in order; the first step that fails stops the job
+      - name: Get the repo's files
+        uses: actions/checkout@v7 # a ready-made action: copies this commit's files onto the runner
+
+      - name: Both pages exist    # "test -f" fails if the file is not there
+        run: |
+          test -f site/index.html
+          test -f site/checkout.html
+
+      - name: Home page links to checkout   # grep fails if no line has the link
+        run: grep 'href="checkout.html"' site/index.html
+
+      - name: No AWS access keys in the repo   # AKIA + 16 capital letters or digits = an AWS access key ID
+        run: |
+          if grep -rnE --exclude-dir=.git 'AKIA[0-9A-Z]{16}' . ; then
+            echo "Remove the AWS access key shown above."
+            exit 1
+          fi
