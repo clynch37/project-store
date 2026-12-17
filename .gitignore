@@ -15,4 +15,3 @@ venv/
 Thumbs.db
 desktop.ini
 .DS_Store
-site/version.txt
