@@ -1,4 +1,4 @@
-# check-site.yml: checks the store website every time you push.
+# check-site.yml (L4 version): checks the store website every time you push.
 # GitHub only runs workflow files that are in the .github/workflows folder.
 name: Check site                  # the workflow's name in the Actions tab
 on: [push, workflow_dispatch]     # events that start it: every push, or "Run workflow" by hand
@@ -23,3 +23,8 @@ jobs:                             # the work to do
             echo "Remove the AWS access key shown above."
             exit 1
           fi
+
+      - name: Home page stylesheet works   # added in L4: catches the broken v1.1
+        run: |
+          grep 'href="style.css"' site/index.html
+          test -f site/style.css
